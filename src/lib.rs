@@ -2224,13 +2224,14 @@ fn node_from_gocam_py_molecule(gocam_py_model: &GoCamPyModel,
         GoCamNodeType::Chemical(gocam_chemical)
     } else if node_id.starts_with("PR:") {
         if node_id == PRO_PROTEIN_ID {
-            panic!("internal error: chemical is {} in {}", node_id, gocam_py_model.id);
+            GoCamNodeType::UnknownProtein
+        } else {
+            let pr = GoCamModifiedProtein {
+                id: node_id.clone(),
+                label: label.clone(),
+            };
+            GoCamNodeType::ModifiedProtein(pr)
         }
-        let pr = GoCamModifiedProtein {
-            id: node_id.clone(),
-            label: label.clone(),
-        };
-        GoCamNodeType::ModifiedProtein(pr)
     } else if is_mrna_id(&node_id) {
         let mrna = GoCamMRNA {
             id: node_id.clone(),
