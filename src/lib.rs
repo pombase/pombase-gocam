@@ -1835,11 +1835,11 @@ fn make_nodes(model: &GoCamRawModel) -> GoCamNodeMap {
             "located in" => {
                 let GoCamNodeType::Chemical(ref mut chemical) = subject_node.node_type
                 else {
-                    panic!("located_in relation for non-chemical");
+                    panic!("{}: located_in relation for non-chemical", model.id());
                 };
                 if chemical.located_in.is_some() {
                     eprintln!("{}: {} is located in multiple components", model.id(),
-                           subject_node.description());
+                              subject_node.description());
                 } else {
 
                 let located_in =
