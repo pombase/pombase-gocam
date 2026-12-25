@@ -2335,7 +2335,8 @@ fn make_graph_from_gocam_py(gocam_py_model: &GoCamPyModel) -> GoCamGraph {
 
         for causal_association in &activity.causal_associations {
             let rel_id = &causal_association.predicate;
-            let rel_name = REL_NAMES.get(rel_id).unwrap();
+            let rel_name = REL_NAMES.get(rel_id)
+                .expect(&format!("unknown relation ID: {}", rel_id));
 
             let downstream_activity = &causal_association.downstream_activity;
             let downstream_activity_idx = node_idx_map.get(downstream_activity).unwrap();
