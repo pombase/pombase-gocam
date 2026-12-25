@@ -154,6 +154,7 @@ pub static REL_NAMES: phf::Map<&'static str, &'static str> = phf_map! {
     "RO:0012006" => "is small molecule inhibitor of",
     "RO:0012009" => "constitutively upstream of",
     "RO:0012010" => "removes input for",
+    "RO:0019004" => "immediately constitutively upstream of"
 };
 
 pub const MOLECULAR_FUNCTION_ID: &str = "GO:0003674";
